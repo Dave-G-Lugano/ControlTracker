@@ -760,7 +760,11 @@
             <h2 id="og-modal-title" style="margin-bottom: 20px; font-size: 1.2rem; text-align: center;">Aggiungi Altro Gruppo</h2>
             <div class="form-row">
                 <label>Nome Gruppo</label>
-                <input type="text" id="og-name" />
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="og-name" style="flex: 1;" />
+                    <button type="button" onclick="clearOtherGroupName()" title="Pulisci nome"
+                        style="width: 42px; background: #eee; border: 2px solid #000; border-radius: 8px; font-weight: 800; font-size: 1rem; cursor: pointer;">✕</button>
+                </div>
             </div>
             <div class="form-row">
                 <label>Team</label>
@@ -1723,6 +1727,21 @@
 
         let editingOtherGroupIndex = -1;
 
+        function getNextDefaultGroupName() {
+            const usedNames = new Set(otherGroupsSessions.map(s => (s.groupName || '').trim().toLowerCase()));
+            let n = 1;
+            while (usedNames.has(`gruppo ${n}`)) {
+                n++;
+            }
+            return `Gruppo ${n}`;
+        }
+
+        window.clearOtherGroupName = function () {
+            const input = document.getElementById('og-name');
+            input.value = '';
+            input.focus();
+        };
+
         function openOtherGroupModal(index = -1) {
             editingOtherGroupIndex = index;
             if (index >= 0 && otherGroupsSessions[index]) {
@@ -1743,7 +1762,7 @@
                 ogTeam.value = teamSelect.value;
                 updateCompaniesOtherGroup();
                 ogCompany.value = companySelect.value;
-                document.getElementById('og-name').value = '';
+                document.getElementById('og-name').value = getNextDefaultGroupName();
                 document.getElementById('og-hours').value = '';
                 document.getElementById('og-minutes').value = '';
             }
@@ -1760,15 +1779,16 @@
         };
 
         window.saveOtherGroup = function () {
-            const name = document.getElementById('og-name').value.trim();
+            let name = document.getElementById('og-name').value.trim();
             const rawH = document.getElementById('og-hours').value.trim();
             const rawM = document.getElementById('og-minutes').value.trim();
             const h = rawH === '' ? 0 : parseInt(rawH, 10);
             const m = rawM === '' ? 0 : parseInt(rawM, 10);
 
             if (!name) {
-                alert('Inserisci il nome del gruppo.');
-                return;
+                name = (editingOtherGroupIndex >= 0 && otherGroupsSessions[editingOtherGroupIndex])
+                    ? otherGroupsSessions[editingOtherGroupIndex].groupName
+                    : getNextDefaultGroupName();
             }
             if (isNaN(h) || isNaN(m) || h < 0 || m < 0 || m > 59) {
                 alert('Inserisci ore (≥ 0) e minuti (0-59) validi.');
@@ -1827,12 +1847,15 @@
 
             otherGroupsSessions.forEach((s, index) => {
                 const durationStr = formatMinutes(getDurationMinutes(s.duration));
+                const badgeText = /^gruppo\b/i.test(s.groupName)
+                    ? escapeHtml(s.groupName)
+                    : `GRUPPO: ${escapeHtml(s.groupName)}`;
 
                 const item = document.createElement('div');
                 item.className = 'history-item';
                 item.innerHTML = `
                     <div class="history-info">
-                        <div class="h-team">${escapeHtml(s.team)} <span class="status-badge" style="background: #e63946; color: white;">GRUPPO: ${escapeHtml(s.groupName)}</span></div>
+                        <div class="h-team">${escapeHtml(s.team)} <span class="status-badge" style="background: #e63946; color: white;">${badgeText}</span></div>
                         <div class="h-company">${escapeHtml(s.company)}</div>
                         <div class="h-date" style="margin-top:4px;">${escapeHtml(s.date)}</div>
                     </div>
