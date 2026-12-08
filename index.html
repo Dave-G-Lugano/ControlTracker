@@ -214,6 +214,183 @@
             transform: translateY(2px);
         }
 
+        .stats-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 14px auto;
+        }
+
+        .stats-action-btn {
+            border: 2px solid #000;
+            border-radius: 12px;
+            padding: 10px 8px;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px 0px #000;
+            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-align: center;
+        }
+
+        .stats-action-btn:active {
+            transform: translateY(2px);
+            box-shadow: 1px 1px 0px 0px #000;
+        }
+
+        .stats-action-btn.btn-copy {
+            background: #fff;
+            color: #000;
+        }
+
+        .stats-action-btn.btn-share {
+            background: #000;
+            color: #ffde00;
+        }
+
+        .qr-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 16px;
+            padding: 14px;
+            margin: 12px auto;
+            box-shadow: 4px 4px 0px 0px #000;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .qr-box canvas {
+            display: block;
+            width: 220px;
+            height: 220px;
+            max-width: 100%;
+            image-rendering: pixelated;
+        }
+
+        .qr-summary {
+            background: #f5f5f5;
+            border: 2px solid #000;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 10px;
+            line-height: 1.45;
+        }
+
+        .qr-summary-total {
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1.5px dashed #999;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .qr-scanner-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 300px;
+            background: #000;
+            border: 3px solid #000;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .qr-scanner-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .qr-scanner-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 68%;
+            height: 68%;
+            transform: translate(-50%, -50%);
+            border: 3px solid #ffde00;
+            border-radius: 14px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+        }
+
+        .qr-status {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #333;
+            min-height: 20px;
+            margin: 6px 0;
+        }
+
+        .qr-dup-warning {
+            background: #fdecea;
+            border: 2px solid var(--danger);
+            color: var(--danger);
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .qr-checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .qr-checkbox-row input {
+            width: 18px;
+            height: 18px;
+            accent-color: #000;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #000;
+            color: #ffde00;
+            border: 2px solid #ffde00;
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -675,12 +852,16 @@
                 <button id="add-other-group-btn" class="btn-text-only"
                     style="margin-top: 10px; opacity: 1; text-decoration: none; border: 2px dashed #000; padding: 8px 15px; border-radius: 12px; font-size: 0.75rem;">👥
                     AGGIUNGI CONTEGGIO ALTRO GRUPPO</button>
+                <button id="scan-qr-btn" class="btn-text-only"
+                    style="margin-top: 10px; opacity: 1; text-decoration: none; border: 2px solid #000; background: #ffde00; padding: 8px 15px; border-radius: 12px; font-size: 0.75rem; box-shadow: 3px 3px 0px 0px #000;">📷
+                    SCANSIONA QR ALTRO GRUPPO</button>
             </section>
 
             <section class="stats-section">
-                <div class="section-header">
-                    <h2>Riepilogo Ore</h2>
-                    <button id="copy-report-btn" class="copy-report-btn" onclick="copyReport()" style="display: none;">📋 COPIA RIEPILOGO</button>
+                <h2>Riepilogo Ore</h2>
+                <div id="stats-actions" class="stats-actions" style="display: none;">
+                    <button id="copy-report-btn" class="stats-action-btn btn-copy" onclick="copyReport()">📋 COPIA RIEPILOGO</button>
+                    <button id="share-qr-btn" class="stats-action-btn btn-share" onclick="openShareQrModal()">📱 CONDIVIDI CONTROLLO</button>
                 </div>
                 <div id="stats-container" class="stats-grid"></div>
             </section>
@@ -691,7 +872,10 @@
             </section>
 
             <section class="other-groups-section" style="margin-top: 30px;">
-                <h2 id="other-groups-title">Sessioni Altri Gruppi</h2>
+                <div class="section-header">
+                    <h2 id="other-groups-title">Sessioni Altri Gruppi</h2>
+                    <button class="copy-report-btn" onclick="openScanQrModal()">📷 SCANSIONA QR</button>
+                </div>
                 <div id="other-groups-list" class="history-list"></div>
             </section>
         </main>
@@ -926,6 +1110,76 @@
         </div>
     </div>
 
+    <!-- Modale Condividi Controllo (QR) -->
+    <div id="share-qr-modal" class="manual-form-container">
+        <div class="manual-form" style="padding: 20px;">
+            <h2 style="margin-bottom: 14px; font-size: 1.15rem; text-align: center;">📱 Condividi Controllo</h2>
+            <div class="form-row" style="margin-bottom: 10px;">
+                <label>Nome del tuo gruppo (opzionale)</label>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="share-group-name" style="flex: 1;" oninput="onShareOptionsChanged()" />
+                    <button type="button" onclick="clearShareGroupName()" title="Pulisci nome"
+                        style="width: 42px; background: #eee; border: 2px solid #000; border-radius: 8px; font-weight: 800; font-size: 1rem; cursor: pointer;">✕</button>
+                </div>
+            </div>
+            <label id="share-include-others-wrap" class="qr-checkbox-row" style="display: none;">
+                <input type="checkbox" id="share-include-others" onchange="onShareOptionsChanged()" />
+                <span id="share-include-others-label">Includi anche altri gruppi ricevuti</span>
+            </label>
+            <div class="qr-box">
+                <canvas id="share-qr-canvas" width="240" height="240"></canvas>
+            </div>
+            <div id="share-qr-summary" class="qr-summary"></div>
+            <div class="btn-group" style="margin-top: 14px;">
+                <button class="btn btn-cancel" style="padding: 12px 14px; font-size: 0.85rem;" onclick="closeShareQrModal()">CHIUDI</button>
+                <button id="share-link-btn" class="btn btn-save" style="padding: 12px 14px; font-size: 0.85rem;" onclick="shareQrLink()">🔗 INVIA LINK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Scansiona QR Collega -->
+    <div id="scan-qr-modal" class="manual-form-container">
+        <div class="manual-form" style="padding: 20px;">
+            <h2 style="margin-bottom: 8px; font-size: 1.15rem; text-align: center;">📷 Scansiona QR Collega</h2>
+            <div class="qr-scanner-box">
+                <video id="qr-video" autoplay playsinline muted></video>
+                <div class="qr-scanner-frame"></div>
+            </div>
+            <div id="scan-qr-status" class="qr-status">Avvio fotocamera...</div>
+            <input type="file" id="qr-file-input" accept="image/*" capture="environment" style="display: none;" onchange="handleQrPhotoFile(event)" />
+            <div class="btn-group" style="margin-top: 12px;">
+                <button class="btn btn-cancel" style="padding: 12px 14px; font-size: 0.85rem;" onclick="closeScanQrModal()">ANNULLA</button>
+                <button class="btn btn-save" style="padding: 12px 14px; font-size: 0.85rem;" onclick="triggerQrPhotoInput()">🖼️ DA FOTO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Conferma Importazione QR -->
+    <div id="import-qr-modal" class="manual-form-container">
+        <div class="manual-form" style="padding: 20px;">
+            <h2 style="margin-bottom: 12px; font-size: 1.15rem; text-align: center;">📥 Importa Controllo</h2>
+            <div id="import-dup-warning" class="qr-dup-warning" style="display: none;">
+                ⚠️ Attenzione: questo controllo risulta già importato!
+            </div>
+            <div id="import-group-row" class="form-row" style="margin-bottom: 12px;">
+                <label>Nome Gruppo</label>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="import-group-name" style="flex: 1;" />
+                    <button type="button" onclick="clearImportGroupName()" title="Pulisci nome"
+                        style="width: 42px; background: #eee; border: 2px solid #000; border-radius: 8px; font-weight: 800; font-size: 1rem; cursor: pointer;">✕</button>
+                </div>
+            </div>
+            <div id="import-summary-list" class="qr-summary"></div>
+            <div class="btn-group" style="margin-top: 14px;">
+                <button class="btn btn-cancel" style="padding: 12px 14px; font-size: 0.85rem;" onclick="closeImportQrModal()">ANNULLA</button>
+                <button class="btn btn-save" style="padding: 12px 14px; font-size: 0.85rem;" onclick="confirmImportQr()">✅ IMPORTA</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-banner" class="toast-banner"></div>
+
+    <script src="qr-libs.js"></script>
     <script>
         const companiesByTeam = {
             "Lugano": ["TPL", "ARL", "APL", "SNL", "AMSA", "FLP"],
@@ -946,7 +1200,9 @@
         const companySelect = document.getElementById('company-select');
         const multiplierSelect = document.getElementById('multiplier-select');
         const statsContainer = document.getElementById('stats-container');
+        const statsActions = document.getElementById('stats-actions');
         const copyReportBtn = document.getElementById('copy-report-btn');
+        const shareQrBtn = document.getElementById('share-qr-btn');
         const historyTitle = document.getElementById('history-title');
         const historyList = document.getElementById('history-list');
         const otherGroupsTitle = document.getElementById('other-groups-title');
@@ -954,6 +1210,7 @@
         const resetBtn = document.getElementById('reset-data');
         const addManualBtn = document.getElementById('add-manual-btn');
         const addOtherGroupBtn = document.getElementById('add-other-group-btn');
+        const scanQrBtn = document.getElementById('scan-qr-btn');
 
         const mModal = document.getElementById('manual-modal');
         const mTeam = document.getElementById('m-team-select');
@@ -1007,6 +1264,11 @@
         lTeam.addEventListener('change', () => updateCompaniesLines());
         addManualBtn.addEventListener('click', openManualModal);
         addOtherGroupBtn.addEventListener('click', () => openOtherGroupModal(-1));
+        scanQrBtn.addEventListener('click', openScanQrModal);
+        window.addEventListener('hashchange', checkUrlImport);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopQrScanner();
+        });
         // Registrazione Service Worker per PWA
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(() => { });
@@ -1287,8 +1549,11 @@
         }
 
         function updateCopyButtonVisibility() {
-            const hasData = sessions.length > 0 || otherGroupsSessions.length > 0 || checkedLines.length > 0;
-            copyReportBtn.style.display = hasData ? 'inline-block' : 'none';
+            const hasSessions = sessions.length > 0 || otherGroupsSessions.length > 0;
+            const hasData = hasSessions || checkedLines.length > 0;
+            statsActions.style.display = hasData ? 'grid' : 'none';
+            shareQrBtn.style.display = hasSessions ? 'flex' : 'none';
+            copyReportBtn.style.gridColumn = hasSessions ? '' : '1 / -1';
         }
 
         function calculateSummary() {
@@ -1869,6 +2134,524 @@
                 otherGroupsList.appendChild(item);
             });
         }
+
+        // ==========================================
+        // CONDIVISIONE E SCANSIONE QR CODE (OFFLINE)
+        // ==========================================
+        let currentShareUrl = '';
+        let pendingImportPayload = null;
+        let qrStream = null;
+        let qrScanRaf = null;
+        let qrLastScanTs = 0;
+        let qrFrameCount = 0;
+        let toastTimeout = null;
+        const qrScanCanvas = document.createElement('canvas');
+        const qrScanCtx = qrScanCanvas.getContext ? qrScanCanvas.getContext('2d', { willReadFrequently: true }) : null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function encodeTeamCode(team) {
+            if (team === 'Lugano') return 'L';
+            if (team === 'Bellinzona') return 'B';
+            return team || 'Lugano';
+        }
+
+        function decodeTeamCode(code) {
+            if (code === 'L') return 'Lugano';
+            if (code === 'B') return 'Bellinzona';
+            return code || 'Lugano';
+        }
+
+        function computeShortHash(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return (h >>> 0).toString(36);
+        }
+
+        function encodeQrPayload(obj) {
+            const json = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(json);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeQrPayload(rawText) {
+            if (!rawText || typeof rawText !== 'string') return null;
+            let b64 = rawText.trim();
+            const hashIdx = b64.indexOf('#ct=');
+            if (hashIdx !== -1) {
+                b64 = b64.slice(hashIdx + 4);
+            } else if (b64.startsWith('CT1:')) {
+                b64 = b64.slice(4);
+            } else {
+                return null;
+            }
+            b64 = b64.split('&')[0].trim();
+            if (!b64) return null;
+            try {
+                const padded = b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4);
+                const binary = atob(padded);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                const json = new TextDecoder().decode(bytes);
+                const obj = JSON.parse(json);
+                if (!obj || obj.v !== 1) return null;
+                const d = Array.isArray(obj.d) ? obj.d.filter(x => Array.isArray(x) && x.length >= 3 && Number(x[2]) > 0) : [];
+                const o = Array.isArray(obj.o) ? obj.o.filter(x => Array.isArray(x) && x.length >= 4 && Number(x[3]) > 0) : [];
+                if (d.length === 0 && o.length === 0) return null;
+                return {
+                    v: 1,
+                    i: typeof obj.i === 'string' ? obj.i : '',
+                    n: typeof obj.n === 'string' ? obj.n : '',
+                    d,
+                    o
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function buildSharePayload(groupName, includeOthers) {
+            const ownByKey = {};
+            sessions.forEach(s => {
+                const mins = getDurationMinutes(s.duration) * (s.multiplier || 1);
+                if (mins <= 0) return;
+                const key = `${s.team}|||${s.company}`;
+                ownByKey[key] = (ownByKey[key] || 0) + mins;
+            });
+
+            const d = Object.keys(ownByKey).sort().map(key => {
+                const [team, company] = key.split('|||');
+                return [encodeTeamCode(team), company, ownByKey[key]];
+            });
+
+            const o = [];
+            if (includeOthers) {
+                otherGroupsSessions.forEach(s => {
+                    const mins = getDurationMinutes(s.duration);
+                    if (mins <= 0) return;
+                    o.push([s.groupName, encodeTeamCode(s.team), s.company, mins]);
+                });
+            }
+
+            const dayKey = new Date().toISOString().slice(0, 10);
+            const transferId = computeShortHash(dayKey + '|' + JSON.stringify({ d, o }));
+            const payload = { v: 1, i: transferId, n: groupName.trim(), d };
+            if (o.length > 0) payload.o = o;
+            return payload;
+        }
+
+        function renderQrToCanvas(canvas, text) {
+            if (typeof qrcode !== 'function') {
+                throw new Error('Libreria QR non caricata');
+            }
+            let qr;
+            try {
+                qr = qrcode(0, 'M');
+                qr.addData(text);
+                qr.make();
+            } catch (e) {
+                qr = qrcode(0, 'L');
+                qr.addData(text);
+                qr.make();
+            }
+
+            const count = qr.getModuleCount();
+            const quiet = 4;
+            const totalModules = count + quiet * 2;
+            const scale = Math.max(4, Math.floor(320 / totalModules));
+            const size = totalModules * scale;
+
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < count; r++) {
+                for (let c = 0; c < count; c++) {
+                    if (qr.isDark(r, c)) {
+                        ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+                    }
+                }
+            }
+        }
+
+        function refreshShareQr() {
+            const nameVal = document.getElementById('share-group-name').value.trim();
+            localStorage.setItem('myGroupName_v1', nameVal);
+            const includeOthers = document.getElementById('share-include-others').checked;
+            const payload = buildSharePayload(nameVal, includeOthers);
+            const summaryEl = document.getElementById('share-qr-summary');
+            const canvas = document.getElementById('share-qr-canvas');
+
+            if (payload.d.length === 0 && (!payload.o || payload.o.length === 0)) {
+                currentShareUrl = '';
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                summaryEl.innerHTML = '<div style="text-align:center; color:var(--danger);">Nessuna ora > 0m da condividere.</div>';
+                return;
+            }
+
+            const encoded = encodeQrPayload(payload);
+            const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+            currentShareUrl = isHttp
+                ? `${window.location.origin}${window.location.pathname}#ct=${encoded}`
+                : `CT1:${encoded}`;
+
+            try {
+                renderQrToCanvas(canvas, currentShareUrl);
+            } catch (err) {
+                summaryEl.innerHTML = '<div style="text-align:center; color:var(--danger);">Troppi dati per un singolo QR. Deseleziona "altri gruppi".</div>';
+                return;
+            }
+
+            let totalMins = 0;
+            const rows = [];
+            payload.d.forEach(([tc, comp, mins]) => {
+                totalMins += mins;
+                rows.push(`<div>• ${escapeHtml(decodeTeamCode(tc))} - ${escapeHtml(comp)}: <strong>${formatMinutes(mins)}</strong></div>`);
+            });
+            if (payload.o && payload.o.length > 0) {
+                payload.o.forEach(([gName, tc, comp, mins]) => {
+                    totalMins += mins;
+                    rows.push(`<div>• ${escapeHtml(gName)} (${escapeHtml(decodeTeamCode(tc))} - ${escapeHtml(comp)}): <strong>${formatMinutes(mins)}</strong></div>`);
+                });
+            }
+            rows.push(`<div class="qr-summary-total">Totale nel QR: ${formatMinutes(totalMins)}</div>`);
+            summaryEl.innerHTML = rows.join('');
+        }
+
+        function openShareQrModal() {
+            if (sessions.length === 0 && otherGroupsSessions.length === 0) {
+                alert('Nessun controllo da condividere.');
+                return;
+            }
+            const nameInput = document.getElementById('share-group-name');
+            nameInput.value = localStorage.getItem('myGroupName_v1') || '';
+
+            const incWrap = document.getElementById('share-include-others-wrap');
+            const incCheck = document.getElementById('share-include-others');
+            const incLabel = document.getElementById('share-include-others-label');
+            if (otherGroupsSessions.length > 0) {
+                incWrap.style.display = 'flex';
+                incLabel.textContent = `Includi anche altri gruppi ricevuti (${otherGroupsSessions.length})`;
+                incCheck.checked = sessions.length === 0;
+            } else {
+                incWrap.style.display = 'none';
+                incCheck.checked = false;
+            }
+
+            document.getElementById('share-qr-modal').style.display = 'flex';
+            refreshShareQr();
+        }
+        window.openShareQrModal = openShareQrModal;
+
+        window.onShareOptionsChanged = function () {
+            refreshShareQr();
+        };
+
+        window.clearShareGroupName = function () {
+            const input = document.getElementById('share-group-name');
+            input.value = '';
+            input.focus();
+            refreshShareQr();
+        };
+
+        window.closeShareQrModal = function () {
+            document.getElementById('share-qr-modal').style.display = 'none';
+        };
+
+        window.shareQrLink = function () {
+            if (!currentShareUrl) return;
+            const btn = document.getElementById('share-link-btn');
+            const showCopied = () => {
+                const orig = btn.textContent;
+                btn.textContent = '✅ LINK COPIATO!';
+                setTimeout(() => { btn.textContent = orig; }, 2000);
+            };
+
+            if (navigator.share && currentShareUrl.startsWith('http')) {
+                navigator.share({
+                    title: 'ControlTracker - Controllo turno',
+                    text: 'Apri questo link per importare le mie ore di controllo:',
+                    url: currentShareUrl
+                }).catch(() => { });
+                return;
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(currentShareUrl).then(showCopied).catch(() => fallbackCopyText(currentShareUrl, showCopied));
+            } else {
+                fallbackCopyText(currentShareUrl, showCopied);
+            }
+        };
+
+        function stopQrScanner() {
+            if (qrScanRaf) {
+                cancelAnimationFrame(qrScanRaf);
+                qrScanRaf = null;
+            }
+            if (qrStream) {
+                qrStream.getTracks().forEach(t => t.stop());
+                qrStream = null;
+            }
+            const video = document.getElementById('qr-video');
+            if (video) video.srcObject = null;
+        }
+
+        function openScanQrModal() {
+            const modal = document.getElementById('scan-qr-modal');
+            const statusEl = document.getElementById('scan-qr-status');
+            modal.style.display = 'flex';
+            statusEl.textContent = 'Avvio fotocamera...';
+            startQrCamera();
+        }
+        window.openScanQrModal = openScanQrModal;
+
+        window.closeScanQrModal = function () {
+            stopQrScanner();
+            document.getElementById('scan-qr-modal').style.display = 'none';
+        };
+
+        async function startQrCamera() {
+            const statusEl = document.getElementById('scan-qr-status');
+            const video = document.getElementById('qr-video');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                statusEl.textContent = 'Fotocamera live non disponibile: usa il tasto 🖼️ DA FOTO qui sotto.';
+                return;
+            }
+
+            try {
+                stopQrScanner();
+                qrStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: false
+                });
+                video.srcObject = qrStream;
+                await video.play();
+                statusEl.textContent = 'Inquadra il codice QR sul telefono del collega...';
+                qrLastScanTs = 0;
+                qrFrameCount = 0;
+                qrScanRaf = requestAnimationFrame(scanQrLoop);
+            } catch (err) {
+                statusEl.textContent = 'Accesso fotocamera negato o non disponibile. Usa 🖼️ DA FOTO qui sotto.';
+            }
+        }
+
+        function scanQrLoop(ts) {
+            if (!qrStream) return;
+            const video = document.getElementById('qr-video');
+            if (ts - qrLastScanTs >= 120 && video.readyState >= 2 && video.videoWidth > 0 && qrScanCtx && typeof jsQR === 'function') {
+                qrLastScanTs = ts;
+                qrFrameCount++;
+                const vw = video.videoWidth;
+                const vh = video.videoHeight;
+                const scale = Math.min(1, 640 / Math.max(vw, vh));
+                const w = Math.max(1, Math.round(vw * scale));
+                const h = Math.max(1, Math.round(vh * scale));
+                qrScanCanvas.width = w;
+                qrScanCanvas.height = h;
+                qrScanCtx.drawImage(video, 0, 0, w, h);
+                const imgData = qrScanCtx.getImageData(0, 0, w, h);
+                const code = jsQR(imgData.data, w, h, {
+                    inversionAttempts: (qrFrameCount % 4 === 0) ? 'attemptBoth' : 'dontInvert'
+                });
+                if (code && code.data) {
+                    const payload = decodeQrPayload(code.data);
+                    if (payload) {
+                        if (navigator.vibrate) navigator.vibrate(80);
+                        closeScanQrModal();
+                        showImportPreview(payload);
+                        return;
+                    } else {
+                        document.getElementById('scan-qr-status').textContent = 'QR letto, ma non è di ControlTracker. Riprova.';
+                    }
+                }
+            }
+            qrScanRaf = requestAnimationFrame(scanQrLoop);
+        }
+
+        window.triggerQrPhotoInput = function () {
+            document.getElementById('qr-file-input').click();
+        };
+
+        window.handleQrPhotoFile = function (event) {
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+
+            const statusEl = document.getElementById('scan-qr-status');
+            statusEl.textContent = 'Analisi foto in corso...';
+
+            const img = new Image();
+            const objUrl = URL.createObjectURL(file);
+            img.onload = () => {
+                URL.revokeObjectURL(objUrl);
+                if (!qrScanCtx || typeof jsQR !== 'function') {
+                    statusEl.textContent = 'Lettore QR non disponibile.';
+                    return;
+                }
+                const trySizes = [1024, 640, 1600];
+                let decoded = null;
+                for (const maxDim of trySizes) {
+                    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                    const w = Math.max(1, Math.round(img.width * scale));
+                    const h = Math.max(1, Math.round(img.height * scale));
+                    qrScanCanvas.width = w;
+                    qrScanCanvas.height = h;
+                    qrScanCtx.drawImage(img, 0, 0, w, h);
+                    const imgData = qrScanCtx.getImageData(0, 0, w, h);
+                    const code = jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+                    if (code && code.data) {
+                        decoded = decodeQrPayload(code.data);
+                        if (decoded) break;
+                    }
+                }
+                if (decoded) {
+                    if (navigator.vibrate) navigator.vibrate(80);
+                    closeScanQrModal();
+                    showImportPreview(decoded);
+                } else {
+                    statusEl.textContent = 'Nessun QR ControlTracker trovato nella foto. Riprova.';
+                }
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(objUrl);
+                statusEl.textContent = 'Impossibile leggere la foto selezionata.';
+            };
+            img.src = objUrl;
+        };
+
+        function showImportPreview(payload) {
+            pendingImportPayload = payload;
+            const dupWarning = document.getElementById('import-dup-warning');
+            const isDup = Boolean(payload.i && otherGroupsSessions.some(s => s.transferId === payload.i));
+            dupWarning.style.display = isDup ? 'block' : 'none';
+
+            const groupRow = document.getElementById('import-group-row');
+            const nameInput = document.getElementById('import-group-name');
+            if (payload.d.length > 0) {
+                groupRow.style.display = 'block';
+                nameInput.value = payload.n ? payload.n : getNextDefaultGroupName();
+            } else {
+                groupRow.style.display = 'none';
+                nameInput.value = '';
+            }
+
+            let totalMins = 0;
+            const rows = [];
+            payload.d.forEach(([tc, comp, mins]) => {
+                totalMins += Number(mins);
+                rows.push(`<div>• ${escapeHtml(decodeTeamCode(tc))} - ${escapeHtml(comp)}: <strong>${formatMinutes(mins)}</strong></div>`);
+            });
+            if (payload.o && payload.o.length > 0) {
+                if (payload.d.length > 0) rows.push('<div style="margin-top:6px; font-size:0.72rem; color:#555; text-transform:uppercase;">Altri gruppi inclusi:</div>');
+                payload.o.forEach(([gName, tc, comp, mins]) => {
+                    totalMins += Number(mins);
+                    rows.push(`<div>• ${escapeHtml(gName)} (${escapeHtml(decodeTeamCode(tc))} - ${escapeHtml(comp)}): <strong>${formatMinutes(mins)}</strong></div>`);
+                });
+            }
+            rows.push(`<div class="qr-summary-total">Totale da importare: ${formatMinutes(totalMins)}</div>`);
+            document.getElementById('import-summary-list').innerHTML = rows.join('');
+
+            document.getElementById('import-qr-modal').style.display = 'flex';
+        }
+
+        window.clearImportGroupName = function () {
+            const input = document.getElementById('import-group-name');
+            input.value = '';
+            input.focus();
+        };
+
+        window.closeImportQrModal = function () {
+            pendingImportPayload = null;
+            document.getElementById('import-qr-modal').style.display = 'none';
+        };
+
+        window.confirmImportQr = function () {
+            if (!pendingImportPayload) return;
+            const payload = pendingImportPayload;
+            const nowDate = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short' });
+            const nowFull = new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+            const baseId = Date.now();
+            let seq = 0;
+            let totalImportedMins = 0;
+
+            const chosenName = payload.d.length > 0
+                ? (document.getElementById('import-group-name').value.trim() || getNextDefaultGroupName())
+                : '';
+
+            const toAdd = [];
+            payload.d.forEach(([tc, comp, mins]) => {
+                const m = Math.round(Number(mins));
+                if (m <= 0) return;
+                totalImportedMins += m;
+                toAdd.push({
+                    id: baseId + (++seq),
+                    groupName: chosenName,
+                    team: decodeTeamCode(tc),
+                    company: String(comp),
+                    duration: m * 60 * 1000,
+                    date: nowDate,
+                    fullDate: nowFull,
+                    transferId: payload.i || ''
+                });
+            });
+
+            if (payload.o && payload.o.length > 0) {
+                payload.o.forEach(([gName, tc, comp, mins]) => {
+                    const m = Math.round(Number(mins));
+                    if (m <= 0) return;
+                    totalImportedMins += m;
+                    toAdd.push({
+                        id: baseId + (++seq),
+                        groupName: String(gName || getNextDefaultGroupName()),
+                        team: decodeTeamCode(tc),
+                        company: String(comp),
+                        duration: m * 60 * 1000,
+                        date: nowDate,
+                        fullDate: nowFull,
+                        transferId: payload.i || ''
+                    });
+                });
+            }
+
+            if (toAdd.length > 0) {
+                otherGroupsSessions = toAdd.concat(otherGroupsSessions);
+                localStorage.setItem('otherGroupsSessions_v1', JSON.stringify(otherGroupsSessions));
+                updateUI();
+                const label = chosenName || `${toAdd.length} conteggi`;
+                showToast(`✅ Importato ${label} (${formatMinutes(totalImportedMins)})`);
+            }
+            closeImportQrModal();
+        };
+
+        function checkUrlImport() {
+            const hash = window.location.hash || '';
+            if (!hash.startsWith('#ct=')) return;
+            const payload = decodeQrPayload(hash);
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            if (payload) {
+                showImportPreview(payload);
+            }
+        }
+
+        checkUrlImport();
     </script>
 </body>
 

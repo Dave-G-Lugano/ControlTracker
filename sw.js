@@ -1,7 +1,8 @@
-const CACHE_NAME = 'controltracker-v3';
+const CACHE_NAME = 'controltracker-v4';
 const CORE_ASSETS = [
     './',
     './index.html',
+    './qr-libs.js',
     './manifest.json',
     './control_tracker_icon.png'
 ];
