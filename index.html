@@ -30,7 +30,7 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
@@ -163,13 +163,45 @@
         }
 
         .stats-section h2,
-        .history-section h2 {
+        .history-section h2,
+        .other-groups-section h2 {
             font-size: 1.1rem;
             font-weight: 800;
             color: #000;
             margin-bottom: 15px;
             padding-left: 5px;
             text-transform: uppercase;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            margin-bottom: 0;
+        }
+
+        .copy-report-btn {
+            background: #000;
+            color: #ffde00;
+            border: 2px solid #000;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.25);
+            transition: transform 0.1s;
+            white-space: nowrap;
+        }
+
+        .copy-report-btn:active {
+            transform: translateY(2px);
         }
 
         .stats-grid {
@@ -187,6 +219,29 @@
             border-radius: 12px;
             padding: 12px;
             box-shadow: 4px 4px 0px 0px #000;
+        }
+
+        .stat-card.stat-total {
+            background: #000;
+            color: #fff;
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.35);
+        }
+
+        .stat-card.stat-total .stat-name {
+            color: #ffde00;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-card.stat-total .stat-value {
+            color: #fff;
+            font-size: 1.35rem;
+        }
+
+        .stat-sub {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #ddd;
+            margin-top: 3px;
         }
 
         .stat-name {
@@ -236,7 +291,6 @@
             color: var(--text-muted);
         }
 
-        .manual-form-container,
         .lines-screen {
             display: none;
             position: fixed;
@@ -392,9 +446,11 @@
             height: 100%;
             background: rgba(0, 0, 0, 0.8);
             z-index: 1000;
-            padding: 20px;
-            align-items: center;
+            padding: 16px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             justify-content: center;
+            align-items: flex-start;
         }
 
         .manual-form {
@@ -404,6 +460,30 @@
             border-radius: 20px;
             width: 100%;
             max-width: 400px;
+            margin: auto;
+        }
+
+        .edit-field.active-field {
+            background: #fff8cc;
+            border-color: #000 !important;
+        }
+
+        .edit-preview {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #f5f5f5;
+            border: 1.5px solid #ddd;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .edit-preview.invalid {
+            background: #fdecea;
+            border-color: var(--danger);
+            color: var(--danger);
         }
 
         .form-row {
@@ -450,10 +530,24 @@
             gap: 8px;
         }
 
+        .history-duration-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1.15;
+            margin-right: 2px;
+        }
+
         .history-duration {
             font-weight: 800;
             color: #000;
-            margin-right: 2px;
+        }
+
+        .history-weighted {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #555;
+            white-space: nowrap;
         }
 
         .action-btn {
@@ -543,6 +637,16 @@
                             <option value="8">8x</option>
                             <option value="9">9x</option>
                             <option value="10">10x</option>
+                            <option value="11">11x</option>
+                            <option value="12">12x</option>
+                            <option value="13">13x</option>
+                            <option value="14">14x</option>
+                            <option value="15">15x</option>
+                            <option value="16">16x</option>
+                            <option value="17">17x</option>
+                            <option value="18">18x</option>
+                            <option value="19">19x</option>
+                            <option value="20">20x</option>
                         </select>
                     </div>
                     <div class="selector-group">
@@ -568,17 +672,20 @@
             </section>
 
             <section class="stats-section">
-                <h2>Riepilogo Ore</h2>
+                <div class="section-header">
+                    <h2>Riepilogo Ore</h2>
+                    <button id="copy-report-btn" class="copy-report-btn" onclick="copyReport()" style="display: none;">📋 COPIA RIEPILOGO</button>
+                </div>
                 <div id="stats-container" class="stats-grid"></div>
             </section>
 
             <section class="history-section">
-                <h2>Sessioni Recenti</h2>
+                <h2 id="history-title">Sessioni Recenti</h2>
                 <div id="history-list" class="history-list"></div>
             </section>
 
             <section class="other-groups-section" style="margin-top: 30px;">
-                <h2 style="font-size: 1.1rem; font-weight: 800; color: #000; margin-bottom: 15px; padding-left: 5px; text-transform: uppercase;">Sessioni Altri Gruppi</h2>
+                <h2 id="other-groups-title">Sessioni Altri Gruppi</h2>
                 <div id="other-groups-list" class="history-list"></div>
             </section>
         </main>
@@ -618,6 +725,16 @@
                     <option value="8">8x</option>
                     <option value="9">9x</option>
                     <option value="10">10x</option>
+                    <option value="11">11x</option>
+                    <option value="12">12x</option>
+                    <option value="13">13x</option>
+                    <option value="14">14x</option>
+                    <option value="15">15x</option>
+                    <option value="16">16x</option>
+                    <option value="17">17x</option>
+                    <option value="18">18x</option>
+                    <option value="19">19x</option>
+                    <option value="20">20x</option>
                 </select>
             </div>
             <div class="form-row" style="display: flex; gap: 10px;">
@@ -640,7 +757,7 @@
     <!-- Schermata Altri Gruppi -->
     <div id="other-group-modal" class="manual-form-container">
         <div class="manual-form">
-            <h2 style="margin-bottom: 20px; font-size: 1.2rem; text-align: center;">Aggiungi Altro Gruppo</h2>
+            <h2 id="og-modal-title" style="margin-bottom: 20px; font-size: 1.2rem; text-align: center;">Aggiungi Altro Gruppo</h2>
             <div class="form-row">
                 <label>Nome Gruppo</label>
                 <input type="text" id="og-name" />
@@ -659,11 +776,11 @@
             <div class="form-row" style="display: flex; gap: 10px;">
                 <div style="flex:1">
                     <label>Ore</label>
-                    <input type="number" id="og-hours" min="0" max="24" value="0">
+                    <input type="number" id="og-hours" min="0" max="999" inputmode="numeric" placeholder="0">
                 </div>
                 <div style="flex:1">
                     <label>Minuti</label>
-                    <input type="number" id="og-minutes" min="0" max="59" value="0">
+                    <input type="number" id="og-minutes" min="0" max="59" inputmode="numeric" placeholder="0">
                 </div>
             </div>
             <div class="btn-group">
@@ -702,6 +819,8 @@
                     <div id="edit-mult-val" style="font-size: 1.2rem; font-weight: 800;">-</div>
                 </div>
             </div>
+
+            <div id="edit-preview" class="edit-preview"></div>
 
             <div class="numpad" style="margin: 10px auto; gap: 8px; max-width: 250px;">
                 <div class="numpad-btn" style="padding: 10px; font-size: 1.2rem;" onclick="pressEditNum('1')">1</div>
@@ -821,7 +940,10 @@
         const companySelect = document.getElementById('company-select');
         const multiplierSelect = document.getElementById('multiplier-select');
         const statsContainer = document.getElementById('stats-container');
+        const copyReportBtn = document.getElementById('copy-report-btn');
+        const historyTitle = document.getElementById('history-title');
         const historyList = document.getElementById('history-list');
+        const otherGroupsTitle = document.getElementById('other-groups-title');
         const otherGroupsList = document.getElementById('other-groups-list');
         const resetBtn = document.getElementById('reset-data');
         const addManualBtn = document.getElementById('add-manual-btn');
@@ -832,6 +954,7 @@
         const mCompany = document.getElementById('m-company-select');
 
         const ogModal = document.getElementById('other-group-modal');
+        const ogModalTitle = document.getElementById('og-modal-title');
         const ogTeam = document.getElementById('og-team-select');
         const ogCompany = document.getElementById('og-company-select');
 
@@ -844,13 +967,40 @@
         // Caricamento Linee
         let checkedLines = JSON.parse(localStorage.getItem('checkedLines')) || [];
 
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getDurationMinutes(ms) {
+            return Math.round((ms || 0) / 60000);
+        }
+
+        function formatMinutes(totalMins) {
+            const safeMins = Math.max(0, Math.round(totalMins || 0));
+            const h = Math.floor(safeMins / 60);
+            const m = safeMins % 60;
+            return h > 0 ? `${h}h ${m}m` : `${m}m`;
+        }
+
+        function parseValidTime(str) {
+            if (!/^\d{1,2}:\d{2}$/.test(str)) return null;
+            const [h, m] = str.split(':').map(Number);
+            if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+            return { h, m, formatted: String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') };
+        }
+
         // Inizializzazione tendine
         teamSelect.addEventListener('change', updateCompanies);
         mTeam.addEventListener('change', () => updateCompaniesManual());
         ogTeam.addEventListener('change', () => updateCompaniesOtherGroup());
         lTeam.addEventListener('change', () => updateCompaniesLines());
         addManualBtn.addEventListener('click', openManualModal);
-        addOtherGroupBtn.addEventListener('click', openOtherGroupModal);
+        addOtherGroupBtn.addEventListener('click', () => openOtherGroupModal(-1));
         // Registrazione Service Worker per PWA
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js').catch(() => { });
@@ -859,6 +1009,7 @@
         updateCompanies();
         checkRunningSession();
         updateUI();
+        updateTimerDisplay();
 
         mainBtn.addEventListener('click', toggleTimer);
         resetBtn.addEventListener('click', clearData);
@@ -869,6 +1020,7 @@
                 teamSelect.value = active.team;
                 updateCompanies();
                 companySelect.value = active.company;
+                multiplierSelect.value = String(active.multiplier || 3);
                 startTime = active.startTime;
                 timerInterval = setInterval(updateTimerDisplay, 100);
                 mainBtn.classList.remove('btn-start');
@@ -918,27 +1070,29 @@
         }
 
         function openManualModal() {
+            mTeam.value = teamSelect.value;
             updateCompaniesManual();
+            mCompany.value = companySelect.value;
+            document.getElementById('m-multiplier-select').value = multiplierSelect.value;
             mModal.style.display = 'flex';
-            document.getElementById('main-view').style.display = 'none';
         }
 
         function closeManualModal() {
             mModal.style.display = 'none';
-            document.getElementById('main-view').style.display = 'block';
         }
 
         function saveManualEntry() {
-            const startTime = document.getElementById('m-start-time').value;
-            const endTime = document.getElementById('m-end-time').value;
-            if (!startTime || !endTime) return alert('Inserisci orari!');
+            const startTimeVal = document.getElementById('m-start-time').value;
+            const endTimeVal = document.getElementById('m-end-time').value;
+            if (!startTimeVal || !endTimeVal) return alert('Inserisci orari!');
 
-            const [h1, m1] = startTime.split(':').map(Number);
-            const [h2, m2] = endTime.split(':').map(Number);
+            const [h1, m1] = startTimeVal.split(':').map(Number);
+            const [h2, m2] = endTimeVal.split(':').map(Number);
             let diffMs = ((h2 * 60 + m2) - (h1 * 60 + m1)) * 60000;
+            if (diffMs === 0) return alert("L'orario di fine deve essere diverso da quello di inizio!");
             if (diffMs < 0) diffMs += 24 * 60 * 60000; // Se supera mezzanotte
 
-            saveSession(mTeam.value, mCompany.value, diffMs, document.getElementById('m-multiplier-select').value, 'manual', startTime, endTime);
+            saveSession(mTeam.value, mCompany.value, diffMs, document.getElementById('m-multiplier-select').value, 'manual', startTimeVal, endTimeVal);
             closeManualModal();
             updateUI();
         }
@@ -956,7 +1110,9 @@
         }
 
         function openLinesScreen() {
+            lTeam.value = teamSelect.value;
             updateCompaniesLines();
+            lCompany.value = companySelect.value;
             renderLines();
             lScreen.style.display = 'block';
             document.getElementById('main-view').style.display = 'none';
@@ -965,6 +1121,7 @@
         function closeLinesScreen() {
             lScreen.style.display = 'none';
             document.getElementById('main-view').style.display = 'block';
+            updateCopyButtonVisibility();
         }
 
         function pressNum(val) {
@@ -1016,16 +1173,17 @@
 
                 let chipsHtml = '';
                 groups[company].forEach(obj => {
-                    chipsHtml += `<div class="line-chip">${obj.line} <span class="remove-line" onclick="removeLine(${obj.index})">×</span></div>`;
+                    chipsHtml += `<div class="line-chip">${escapeHtml(obj.line)} <span class="remove-line" onclick="removeLine(${obj.index})">×</span></div>`;
                 });
 
                 groupDiv.innerHTML = `
-                    <div class="company-name-title">${company}</div>
+                    <div class="company-name-title">${escapeHtml(company)}</div>
                     <div class="line-chips">${chipsHtml}</div>
                 `;
                 lContainer.appendChild(groupDiv);
             });
         }
+
         function toggleTimer() {
             if (timerInterval) stopTimer();
             else startTimer();
@@ -1053,6 +1211,7 @@
             companySelect.disabled = true;
             multiplierSelect.disabled = true;
             updateUI(); // Per mostrare "in corso"
+            updateTimerDisplay();
         }
 
         function stopTimer() {
@@ -1088,6 +1247,13 @@
             const minutes = Math.floor((totalSeconds % 3600) / 60);
             const seconds = totalSeconds % 60;
             timerDisplay.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            const liveHistTimer = document.getElementById('live-hist-timer');
+            if (liveHistTimer) {
+                liveHistTimer.textContent = hours > 0
+                    ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
+                    : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
         }
 
         function saveSession(team, company, duration, multiplier, status = 'completed', startStr = '', endStr = '') {
@@ -1105,7 +1271,6 @@
                 modTime: ''
             };
             sessions.unshift(session);
-            if (sessions.length > 50) sessions.pop();
             localStorage.setItem('workSessions_v2', JSON.stringify(sessions));
         }
 
@@ -1115,38 +1280,143 @@
             updateOtherGroupsHistory();
         }
 
-        function updateStats() {
+        function updateCopyButtonVisibility() {
+            const hasData = sessions.length > 0 || otherGroupsSessions.length > 0 || checkedLines.length > 0;
+            copyReportBtn.style.display = hasData ? 'inline-block' : 'none';
+        }
+
+        function calculateSummary() {
             const totals = {};
+            let myGroupTotalMins = 0;
+            let otherGroupsTotalMins = 0;
+
             sessions.forEach(s => {
                 const key = `${s.team} - ${s.company}`;
-                const weightedDuration = s.duration * (s.multiplier || 1);
-                totals[key] = (totals[key] || 0) + weightedDuration;
+                const weightedMins = getDurationMinutes(s.duration) * (s.multiplier || 1);
+                totals[key] = (totals[key] || 0) + weightedMins;
+                myGroupTotalMins += weightedMins;
             });
+
             otherGroupsSessions.forEach(s => {
                 const key = `${s.team} - ${s.company}`;
-                totals[key] = (totals[key] || 0) + s.duration;
+                const mins = getDurationMinutes(s.duration);
+                totals[key] = (totals[key] || 0) + mins;
+                otherGroupsTotalMins += mins;
             });
+
+            return {
+                totals,
+                myGroupTotalMins,
+                otherGroupsTotalMins,
+                grandTotalMins: myGroupTotalMins + otherGroupsTotalMins
+            };
+        }
+
+        function updateStats() {
+            const { totals, myGroupTotalMins, otherGroupsTotalMins, grandTotalMins } = calculateSummary();
             statsContainer.innerHTML = '';
+            updateCopyButtonVisibility();
+
             const keys = Object.keys(totals);
             if (keys.length === 0) {
                 statsContainer.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #000; font-size: 0.9rem; font-weight: 700;">Nessun dato</p>';
                 return;
             }
+
             keys.sort().forEach(key => {
-                const totalMins = Math.floor(totals[key] / (1000 * 60));
-                const h = Math.floor(totalMins / 60);
-                const m = totalMins % 60;
-                const timeStr = h > 0 ? `${h}h ${m}m` : `${m}m`;
-                
                 const card = document.createElement('div');
                 card.className = 'stat-card';
-                card.innerHTML = `<div class="stat-name">${key}</div><div class="stat-value">${timeStr}</div>`;
+                card.innerHTML = `<div class="stat-name">${escapeHtml(key)}</div><div class="stat-value">${formatMinutes(totals[key])}</div>`;
                 statsContainer.appendChild(card);
             });
+
+            // Card Totale Generale
+            const totalCard = document.createElement('div');
+            totalCard.className = 'stat-card stat-total';
+            const subHtml = (myGroupTotalMins > 0 && otherGroupsTotalMins > 0)
+                ? `<div class="stat-sub">Tuo gruppo: ${formatMinutes(myGroupTotalMins)} • Altri gruppi: ${formatMinutes(otherGroupsTotalMins)}</div>`
+                : '';
+            totalCard.innerHTML = `
+                <div class="stat-name">TOTALE GENERALE</div>
+                <div class="stat-value">${formatMinutes(grandTotalMins)}</div>
+                ${subHtml}
+            `;
+            statsContainer.appendChild(totalCard);
+        }
+
+        window.copyReport = function () {
+            const { totals, myGroupTotalMins, otherGroupsTotalMins, grandTotalMins } = calculateSummary();
+            const todayStr = new Date().toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+            const linesOut = [`📊 RIEPILOGO CONTROLLI (${todayStr})`];
+
+            const keys = Object.keys(totals).sort();
+            if (keys.length > 0) {
+                linesOut.push('');
+                linesOut.push('⏱️ ORE PER COMPAGNIA:');
+                keys.forEach(key => {
+                    linesOut.push(`• ${key}: ${formatMinutes(totals[key])}`);
+                });
+                linesOut.push('');
+                linesOut.push(`🏁 TOTALE GENERALE: ${formatMinutes(grandTotalMins)}`);
+                if (myGroupTotalMins > 0 && otherGroupsTotalMins > 0) {
+                    linesOut.push(`(Tuo gruppo: ${formatMinutes(myGroupTotalMins)} | Altri gruppi: ${formatMinutes(otherGroupsTotalMins)})`);
+                }
+            }
+
+            if (otherGroupsSessions.length > 0) {
+                linesOut.push('');
+                linesOut.push('👥 DETTAGLIO ALTRI GRUPPI:');
+                otherGroupsSessions.forEach(s => {
+                    linesOut.push(`• ${s.groupName} (${s.team} - ${s.company}): ${formatMinutes(getDurationMinutes(s.duration))}`);
+                });
+            }
+
+            if (checkedLines.length > 0) {
+                const groupedLines = {};
+                checkedLines.forEach(item => {
+                    if (!groupedLines[item.company]) groupedLines[item.company] = [];
+                    groupedLines[item.company].push(item.line);
+                });
+                linesOut.push('');
+                linesOut.push('🚌 LINEE CONTROLLATE:');
+                Object.keys(groupedLines).sort().forEach(comp => {
+                    linesOut.push(`• ${comp}: ${groupedLines[comp].join(', ')}`);
+                });
+            }
+
+            const reportText = linesOut.join('\n');
+            const showCopied = () => {
+                const orig = copyReportBtn.textContent;
+                copyReportBtn.textContent = '✅ COPIATO!';
+                setTimeout(() => { copyReportBtn.textContent = orig; }, 2000);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(reportText).then(showCopied).catch(() => fallbackCopyText(reportText, showCopied));
+            } else {
+                fallbackCopyText(reportText, showCopied);
+            }
+        };
+
+        function fallbackCopyText(text, onSuccess) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                onSuccess();
+            } catch (e) {
+                alert('Impossibile copiare automaticamente. Seleziona e copia il testo:\n\n' + text);
+            }
+            document.body.removeChild(ta);
         }
 
         function updateHistory() {
             historyList.innerHTML = '';
+            historyTitle.textContent = sessions.length > 0 ? `Sessioni Recenti (${sessions.length})` : 'Sessioni Recenti';
 
             // Sessione in corso
             const active = JSON.parse(localStorage.getItem('activeSession'));
@@ -1156,9 +1426,9 @@
                 item.style.borderColor = '#ffde00';
                 item.innerHTML = `
                     <div class="history-info">
-                        <div class="h-team">${active.team} <span class="status-badge status-in-progress">IN CORSO</span></div>
-                        <div class="h-company">${active.company} (${active.multiplier}x)</div>
-                        <div class="h-date">Iniziato alle ${active.startTimeStr}</div>
+                        <div class="h-team">${escapeHtml(active.team)} <span class="status-badge status-in-progress">IN CORSO</span></div>
+                        <div class="h-company">${escapeHtml(active.company)} (${escapeHtml(active.multiplier)}x)</div>
+                        <div class="h-date">Iniziato alle ${escapeHtml(active.startTimeStr)}</div>
                     </div>
                     <div class="history-actions">
                         <span class="history-duration" id="live-hist-timer">00:00</span>
@@ -1171,39 +1441,42 @@
                 return;
             }
 
-            sessions.slice(0, 10).forEach((s, index) => {
-                const totalMins = Math.floor(s.duration / (1000 * 60));
-                const h = Math.floor(totalMins / 60);
-                const m = totalMins % 60;
-                const durationStr = h > 0 ? `${h}h ${m}m` : `${m}m`;
-                const multTag = s.multiplier > 1 ? `<span style="font-size: 0.7rem; background: #000; color: #fff; padding: 2px 6px; border-radius: 4px; margin-left: 5px;">${s.multiplier}x</span>` : '';
+            sessions.forEach((s, index) => {
+                const baseMins = getDurationMinutes(s.duration);
+                const mult = s.multiplier || 1;
+                const durationStr = formatMinutes(baseMins);
+                const weightedHtml = mult > 1 ? `<span class="history-weighted">= ${formatMinutes(baseMins * mult)}</span>` : '';
+                const multTag = mult > 1 ? `<span style="font-size: 0.7rem; background: #000; color: #fff; padding: 2px 6px; border-radius: 4px; margin-left: 5px;">${mult}x</span>` : '';
 
                 let statusLabel = '';
-                if (s.status === 'manual') statusLabel = '<span class="status-badge status-manual">AGGIUNTO MANUALMENTE</span>';
-                else if (s.status === 'modified') statusLabel = `<span class="status-badge status-modified" style="margin-top:2px; display:inline-block;">(modificato ${s.modTime})</span>`;
+                if (s.status === 'manual') statusLabel = '<br/><span class="status-badge status-manual">AGGIUNTO MANUALMENTE</span>';
+                else if (s.status === 'modified') statusLabel = `<br/><span class="status-badge status-modified" style="margin-top:2px; display:inline-block;">(modificato ${escapeHtml(s.modTime)})</span>`;
 
-                let startDisplay = s.startTimeStr || '';
+                let startDisplay = escapeHtml(s.startTimeStr || '');
                 if (s.calculatedStartTimeStr && s.calculatedStartTimeStr !== s.startTimeStr) {
-                    startDisplay = `${s.startTimeStr} (<span style="font-weight:800; color:var(--danger);">${s.calculatedStartTimeStr}</span>)`;
+                    startDisplay = `${escapeHtml(s.startTimeStr)} (<span style="font-weight:800; color:var(--danger);">${escapeHtml(s.calculatedStartTimeStr)}</span>)`;
                 }
 
-                let endDisplay = s.endTimeStr || '';
+                let endDisplay = escapeHtml(s.endTimeStr || '');
                 if (s.calculatedEndTimeStr && s.calculatedEndTimeStr !== s.endTimeStr) {
-                    endDisplay = `${s.endTimeStr} (<span style="font-weight:800; color:var(--danger);">${s.calculatedEndTimeStr}</span>)`;
+                    endDisplay = `${escapeHtml(s.endTimeStr)} (<span style="font-weight:800; color:var(--danger);">${escapeHtml(s.calculatedEndTimeStr)}</span>)`;
                 }
 
-                let timeRange = startDisplay && endDisplay ? `${startDisplay} - ${endDisplay}` : s.date;
+                let timeRange = startDisplay && endDisplay ? `${startDisplay} - ${endDisplay}` : escapeHtml(s.date);
 
                 const item = document.createElement('div');
                 item.className = 'history-item';
                 item.innerHTML = `
                     <div class="history-info">
-                        <div class="h-team">${s.team} ${multTag}</div>
-                        <div class="h-company">${s.company} <br/> ${statusLabel}</div>
+                        <div class="h-team">${escapeHtml(s.team)} ${multTag}</div>
+                        <div class="h-company">${escapeHtml(s.company)}${statusLabel}</div>
                         <div class="h-date" style="margin-top:4px;">${timeRange}</div>
                     </div>
                     <div class="history-actions">
-                        <span class="history-duration">${durationStr}</span>
+                        <div class="history-duration-wrap">
+                            <span class="history-duration">${durationStr}</span>
+                            ${weightedHtml}
+                        </div>
                         <button class="action-btn" onclick="editSession(${index})">✏️</button>
                         <button class="action-btn delete-btn" onclick="deleteSession(${index})">🗑️</button>
                     </div>`;
@@ -1213,9 +1486,44 @@
 
         let editingIndex = -1;
         let editFocus = 'start'; // 'start', 'end', 'mult'
+        let editFieldFresh = true;
         let editStartInput = '';
         let editEndInput = '';
         let editMultInput = '';
+
+        function updateEditPreview() {
+            const previewEl = document.getElementById('edit-preview');
+            const parsedStart = parseValidTime(editStartInput);
+            const parsedEnd = parseValidTime(editEndInput);
+            const multVal = parseInt(editMultInput, 10);
+
+            if (!parsedStart || !parsedEnd) {
+                previewEl.className = 'edit-preview invalid';
+                previewEl.textContent = 'Inserisci orari validi (00:00 - 23:59)';
+                return;
+            }
+            if (isNaN(multVal) || multVal < 1 || multVal > 20) {
+                previewEl.className = 'edit-preview invalid';
+                previewEl.textContent = 'Controllori non validi (1 - 20)';
+                return;
+            }
+
+            let startMins = parsedStart.h * 60 + parsedStart.m;
+            let endMins = parsedEnd.h * 60 + parsedEnd.m;
+            if (endMins < startMins) endMins += 24 * 60;
+            const diffMins = endMins - startMins;
+
+            if (diffMins <= 0) {
+                previewEl.className = 'edit-preview invalid';
+                previewEl.textContent = 'Inizio e fine coincidono (durata 0m)';
+                return;
+            }
+
+            previewEl.className = 'edit-preview';
+            previewEl.textContent = multVal > 1
+                ? `⏱️ Durata: ${formatMinutes(diffMins)}  •  Totale (${multVal}x): ${formatMinutes(diffMins * multVal)}`
+                : `⏱️ Durata: ${formatMinutes(diffMins)}`;
+        }
 
         window.editSession = function (index) {
             editingIndex = index;
@@ -1235,7 +1543,7 @@
                     opt.value = c;
                     opt.textContent = c;
                     opt.dataset.team = team;
-                    if (c === s.company) opt.selected = true;
+                    if (c === s.company && team === s.team) opt.selected = true;
                     optgroup.appendChild(opt);
                 });
                 editCompSelect.appendChild(optgroup);
@@ -1246,14 +1554,24 @@
             document.getElementById('edit-mult-val').textContent = editMultInput + 'x';
 
             setEditFocus('start');
+            updateEditPreview();
             document.getElementById('edit-modal').style.display = 'flex';
         };
 
         window.setEditFocus = function (focus) {
             editFocus = focus;
-            document.getElementById('edit-start-box').style.borderColor = focus === 'start' ? '#000' : '#eee';
-            document.getElementById('edit-end-box').style.borderColor = focus === 'end' ? '#000' : '#eee';
-            document.getElementById('edit-mult-box').style.borderColor = focus === 'mult' ? '#000' : '#eee';
+            editFieldFresh = true;
+            const startBox = document.getElementById('edit-start-box');
+            const endBox = document.getElementById('edit-end-box');
+            const multBox = document.getElementById('edit-mult-box');
+
+            startBox.classList.toggle('active-field', focus === 'start');
+            endBox.classList.toggle('active-field', focus === 'end');
+            multBox.classList.toggle('active-field', focus === 'mult');
+
+            startBox.style.borderColor = focus === 'start' ? '#000' : '#eee';
+            endBox.style.borderColor = focus === 'end' ? '#000' : '#eee';
+            multBox.style.borderColor = focus === 'mult' ? '#000' : '#eee';
         };
 
         window.pressEditNum = function (val) {
@@ -1263,12 +1581,33 @@
             else if (editFocus === 'mult') currentInput = editMultInput;
 
             if (val === 'DEL') {
+                editFieldFresh = false;
                 currentInput = currentInput.slice(0, -1);
             } else {
+                if (editFieldFresh && val !== ':') {
+                    currentInput = '';
+                    editFieldFresh = false;
+                }
                 if (editFocus === 'start' || editFocus === 'end') {
-                    if (currentInput.length < 5) currentInput += val;
+                    if (val === ':') {
+                        if (!currentInput.includes(':') && currentInput.length >= 1 && currentInput.length <= 2) {
+                            currentInput += ':';
+                            editFieldFresh = false;
+                        }
+                    } else {
+                        if (currentInput.includes(':')) {
+                            const parts = currentInput.split(':');
+                            if (parts[1].length < 2) currentInput += val;
+                        } else {
+                            if (currentInput.length === 2) {
+                                currentInput += ':' + val;
+                            } else if (currentInput.length < 2) {
+                                currentInput += val;
+                            }
+                        }
+                    }
                 } else { // mult
-                    if (currentInput.length < 2 && val !== ':') currentInput += val;
+                    if (val !== ':' && currentInput.length < 2) currentInput += val;
                 }
             }
 
@@ -1282,6 +1621,8 @@
                 editMultInput = currentInput;
                 document.getElementById('edit-mult-val').textContent = editMultInput ? editMultInput + 'x' : '-';
             }
+
+            updateEditPreview();
         };
 
         window.closeEditModal = function () {
@@ -1289,34 +1630,38 @@
         };
 
         window.saveEditSession = function () {
-            if (!/^\d{1,2}:\d{2}$/.test(editStartInput)) {
-                alert("Formato ora inizio non valido (usa HH:MM).");
+            const parsedStart = parseValidTime(editStartInput);
+            if (!parsedStart) {
+                alert("Ora di inizio non valida (usa un orario tra 00:00 e 23:59).");
                 return;
             }
-            if (!/^\d{1,2}:\d{2}$/.test(editEndInput)) {
-                alert("Formato ora fine non valido (usa HH:MM).");
+            const parsedEnd = parseValidTime(editEndInput);
+            if (!parsedEnd) {
+                alert("Ora di fine non valida (usa un orario tra 00:00 e 23:59).");
                 return;
             }
-            const multVal = parseInt(editMultInput);
-            if (isNaN(multVal) || multVal < 1 || multVal > 10) {
-                alert("Moltiplicatore non valido (1-10).");
+            const multVal = parseInt(editMultInput, 10);
+            if (isNaN(multVal) || multVal < 1 || multVal > 20) {
+                alert("Moltiplicatore non valido (1-20).");
                 return;
             }
 
-            const [sh, sm] = editStartInput.split(':').map(Number);
-            const [eh, em] = editEndInput.split(':').map(Number);
-
-            let startMins = sh * 60 + sm;
-            let endMins = eh * 60 + em;
+            let startMins = parsedStart.h * 60 + parsedStart.m;
+            let endMins = parsedEnd.h * 60 + parsedEnd.m;
             if (endMins < startMins) endMins += 24 * 60;
 
             const newDurationMins = endMins - startMins;
+            if (newDurationMins <= 0) {
+                alert("L'orario di fine deve essere diverso da quello di inizio.");
+                return;
+            }
+
             const now = new Date();
             const nowStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
 
             const s = sessions[editingIndex];
-            if (!s.startTimeStr) s.startTimeStr = editStartInput.padStart(5, '0');
-            if (!s.endTimeStr) s.endTimeStr = editEndInput.padStart(5, '0');
+            if (!s.startTimeStr) s.startTimeStr = parsedStart.formatted;
+            if (!s.endTimeStr) s.endTimeStr = parsedEnd.formatted;
 
             const editCompSelect = document.getElementById('edit-company-select');
             const selectedOption = editCompSelect.options[editCompSelect.selectedIndex];
@@ -1327,17 +1672,20 @@
             s.multiplier = multVal;
             s.status = 'modified';
             s.modTime = nowStr;
-            s.calculatedStartTimeStr = editStartInput.padStart(5, '0');
-            s.calculatedEndTimeStr = editEndInput.padStart(5, '0');
+            s.calculatedStartTimeStr = parsedStart.formatted;
+            s.calculatedEndTimeStr = parsedEnd.formatted;
 
             localStorage.setItem('workSessions_v2', JSON.stringify(sessions));
             updateUI();
             closeEditModal();
         };
 
-
         window.deleteSession = function (index) {
-            if (confirm('Eliminare?')) {
+            const s = sessions[index];
+            const timeInfo = (s.calculatedStartTimeStr || s.startTimeStr) && (s.calculatedEndTimeStr || s.endTimeStr)
+                ? `${s.calculatedStartTimeStr || s.startTimeStr}-${s.calculatedEndTimeStr || s.endTimeStr}`
+                : formatMinutes(getDurationMinutes(s.duration));
+            if (confirm(`Eliminare controllo ${s.company} (${timeInfo})?`)) {
                 sessions.splice(index, 1);
                 localStorage.setItem('workSessions_v2', JSON.stringify(sessions));
                 updateUI();
@@ -1345,62 +1693,121 @@
         };
 
         function clearData() {
-            if (confirm('Cancellare tutto? Anche i conteggi degli altri gruppi verranno eliminati.')) {
+            const hasRunning = Boolean(timerInterval || localStorage.getItem('activeSession'));
+            const msg = hasRunning
+                ? 'C\'è un controllo in corso! Azzerare tutto (fermando anche il timer attivo e cancellando i conteggi degli altri gruppi)?'
+                : 'Azzerare tutte le sessioni e i conteggi degli altri gruppi? (Le linee controllate restano nella schermata LINEE)';
+            if (confirm(msg)) {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+                localStorage.removeItem('activeSession');
+                elapsedTime = 0;
+                mainBtn.classList.remove('btn-stop');
+                mainBtn.classList.add('btn-start');
+                btnIcon.textContent = '▶';
+                btnText.textContent = 'INIZIA CONTROLLO';
+                teamSelect.disabled = false;
+                companySelect.disabled = false;
+                multiplierSelect.disabled = false;
+
                 sessions = [];
                 otherGroupsSessions = [];
                 localStorage.removeItem('workSessions_v2');
                 localStorage.removeItem('otherGroupsSessions_v1');
+                updateTimerDisplay();
                 updateUI();
             }
         }
 
-        function openOtherGroupModal() {
-            updateCompaniesOtherGroup();
-            document.getElementById('og-name').value = '';
-            document.getElementById('og-hours').value = '0';
-            document.getElementById('og-minutes').value = '0';
+        let editingOtherGroupIndex = -1;
+
+        function openOtherGroupModal(index = -1) {
+            editingOtherGroupIndex = index;
+            if (index >= 0 && otherGroupsSessions[index]) {
+                const s = otherGroupsSessions[index];
+                const totalMins = getDurationMinutes(s.duration);
+                const h = Math.floor(totalMins / 60);
+                const m = totalMins % 60;
+
+                ogModalTitle.textContent = 'Modifica Altro Gruppo';
+                document.getElementById('og-name').value = s.groupName;
+                ogTeam.value = s.team;
+                updateCompaniesOtherGroup();
+                ogCompany.value = s.company;
+                document.getElementById('og-hours').value = h > 0 ? String(h) : '';
+                document.getElementById('og-minutes').value = m > 0 ? String(m) : '';
+            } else {
+                ogModalTitle.textContent = 'Aggiungi Altro Gruppo';
+                ogTeam.value = teamSelect.value;
+                updateCompaniesOtherGroup();
+                ogCompany.value = companySelect.value;
+                document.getElementById('og-name').value = '';
+                document.getElementById('og-hours').value = '';
+                document.getElementById('og-minutes').value = '';
+            }
             ogModal.style.display = 'flex';
         }
 
-        window.closeOtherGroupModal = function() {
-            ogModal.style.display = 'none';
-        }
+        window.editOtherGroup = function (index) {
+            openOtherGroupModal(index);
+        };
 
-        window.saveOtherGroup = function() {
+        window.closeOtherGroupModal = function () {
+            ogModal.style.display = 'none';
+            editingOtherGroupIndex = -1;
+        };
+
+        window.saveOtherGroup = function () {
             const name = document.getElementById('og-name').value.trim();
-            const h = parseInt(document.getElementById('og-hours').value) || 0;
-            const m = parseInt(document.getElementById('og-minutes').value) || 0;
-            const totalMs = (h * 60 + m) * 60 * 1000;
+            const rawH = document.getElementById('og-hours').value.trim();
+            const rawM = document.getElementById('og-minutes').value.trim();
+            const h = rawH === '' ? 0 : parseInt(rawH, 10);
+            const m = rawM === '' ? 0 : parseInt(rawM, 10);
 
             if (!name) {
                 alert('Inserisci il nome del gruppo.');
                 return;
             }
+            if (isNaN(h) || isNaN(m) || h < 0 || m < 0 || m > 59) {
+                alert('Inserisci ore (≥ 0) e minuti (0-59) validi.');
+                return;
+            }
+            const totalMs = (h * 60 + m) * 60 * 1000;
             if (totalMs <= 0) {
                 alert('Inserisci una durata valida maggiore di zero.');
                 return;
             }
 
-            const session = {
-                id: Date.now(),
-                groupName: name,
-                team: ogTeam.value,
-                company: ogCompany.value,
-                duration: totalMs,
-                date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }),
-                fullDate: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-            };
+            if (editingOtherGroupIndex >= 0 && otherGroupsSessions[editingOtherGroupIndex]) {
+                const existing = otherGroupsSessions[editingOtherGroupIndex];
+                existing.groupName = name;
+                existing.team = ogTeam.value;
+                existing.company = ogCompany.value;
+                existing.duration = totalMs;
+            } else {
+                const session = {
+                    id: Date.now(),
+                    groupName: name,
+                    team: ogTeam.value,
+                    company: ogCompany.value,
+                    duration: totalMs,
+                    date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }),
+                    fullDate: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+                };
+                otherGroupsSessions.unshift(session);
+            }
 
-            otherGroupsSessions.unshift(session);
-            if (otherGroupsSessions.length > 50) otherGroupsSessions.pop();
             localStorage.setItem('otherGroupsSessions_v1', JSON.stringify(otherGroupsSessions));
-            
             closeOtherGroupModal();
             updateUI();
-        }
+        };
 
-        window.deleteOtherGroup = function(index) {
-            if (confirm('Eliminare conteggio di ' + otherGroupsSessions[index].groupName + '?')) {
+        window.deleteOtherGroup = function (index) {
+            const s = otherGroupsSessions[index];
+            const durStr = formatMinutes(getDurationMinutes(s.duration));
+            if (confirm(`Eliminare conteggio di "${s.groupName}" (${s.company} - ${durStr})?`)) {
                 otherGroupsSessions.splice(index, 1);
                 localStorage.setItem('otherGroupsSessions_v1', JSON.stringify(otherGroupsSessions));
                 updateUI();
@@ -1409,27 +1816,29 @@
 
         function updateOtherGroupsHistory() {
             otherGroupsList.innerHTML = '';
+            otherGroupsTitle.textContent = otherGroupsSessions.length > 0
+                ? `Sessioni Altri Gruppi (${otherGroupsSessions.length})`
+                : 'Sessioni Altri Gruppi';
+
             if (otherGroupsSessions.length === 0) {
                 otherGroupsList.innerHTML = '<p style="text-align: center; color: #000; font-size: 0.9rem; font-weight: 700;">Nessun conteggio aggiunto</p>';
                 return;
             }
 
-            otherGroupsSessions.slice(0, 10).forEach((s, index) => {
-                const totalMins = Math.floor(s.duration / (1000 * 60));
-                const h = Math.floor(totalMins / 60);
-                const m = totalMins % 60;
-                const durationStr = h > 0 ? `${h}h ${m}m` : `${m}m`;
+            otherGroupsSessions.forEach((s, index) => {
+                const durationStr = formatMinutes(getDurationMinutes(s.duration));
 
                 const item = document.createElement('div');
                 item.className = 'history-item';
                 item.innerHTML = `
                     <div class="history-info">
-                        <div class="h-team">${s.team} <span class="status-badge" style="background: #e63946; color: white;">GRUPPO: ${s.groupName}</span></div>
-                        <div class="h-company">${s.company}</div>
-                        <div class="h-date" style="margin-top:4px;">${s.date}</div>
+                        <div class="h-team">${escapeHtml(s.team)} <span class="status-badge" style="background: #e63946; color: white;">GRUPPO: ${escapeHtml(s.groupName)}</span></div>
+                        <div class="h-company">${escapeHtml(s.company)}</div>
+                        <div class="h-date" style="margin-top:4px;">${escapeHtml(s.date)}</div>
                     </div>
                     <div class="history-actions">
                         <span class="history-duration">${durationStr}</span>
+                        <button class="action-btn" onclick="editOtherGroup(${index})">✏️</button>
                         <button class="action-btn delete-btn" onclick="deleteOtherGroup(${index})">🗑️</button>
                     </div>`;
                 otherGroupsList.appendChild(item);
